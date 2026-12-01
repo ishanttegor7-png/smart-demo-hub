@@ -1,0 +1,3389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Ishant | Smart Multi-Business Website Preview</title>
+  <meta name="description" content="Custom local business website built with fast mobile layout, direct WhatsApp booking, and Google-review trust architecture. Designed & developed by Tech Ishant." />
+  <meta name="theme-color" content="#13294B" id="metaThemeColor" />
+
+  <link rel="icon" type="image/svg+xml" id="dynamicFavicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313294B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='32' fill='%23FAF9F6'%3EV%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F1EFE9;
+      --accent: #13294B;
+      --accent-hover: #0C1C36;
+      --accent-secondary: #B4832C;
+      --accent-soft: #EBF0F7;
+      --text-main: #16191F;
+      --text-muted: #525866;
+      --border: #E2DDD3;
+      --on-accent: #FFFFFF;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --container: 1180px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 5 Bespoke Theme Palettes */
+    body[data-theme="coaching"] {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EFF2F7;
+      --accent: #13294B;          /* Royal Navy */
+      --accent-hover: #0B1B34;
+      --accent-secondary: #B4832C;/* Warm Gold */
+      --accent-soft: #E8EEF6;
+      --border: #DDD9CE;
+    }
+
+    body[data-theme="clinic"] {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #EDF5F5;
+      --accent: #0F5C5E;          /* Crisp Medical Teal */
+      --accent-hover: #094345;
+      --accent-secondary: #0F5C5E;
+      --accent-soft: #E3F1F1;
+      --border: #D9E2E2;
+    }
+
+    body[data-theme="realestate"] {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F0EFEA;
+      --accent: #1E293B;          /* Luxury Slate */
+      --accent-hover: #111827;
+      --accent-secondary: #A67C37;/* Warm Gold */
+      --accent-soft: #EBEFF4;
+      --border: #DDD8CE;
+    }
+
+    body[data-theme="restaurant"] {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F2F0EA;
+      --accent: #1B4332;          /* Deep Forest Green */
+      --accent-hover: #112C21;
+      --accent-secondary: #B8502C;/* Terracotta */
+      --accent-soft: #E7F0EB;
+      --border: #DDD7CB;
+    }
+
+    body[data-theme="salon"] {
+      --bg-paper: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F5F0EB;
+      --accent: #2B211D;          /* Warm Espresso */
+      --accent-hover: #1A1310;
+      --accent-secondary: #A67B48;/* Champagne Brass */
+      --accent-soft: #F1EAE3;
+      --border: #E3DBD2;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+      transition: background-color 0.35s var(--ease-out);
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: var(--font-display);
+      color: var(--text-main);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =================================================================
+       ADMIN LINK GENERATOR BAR (?admin=1) & BARE-URL PREVIEW STRIP
+       ================================================================= */
+    .admin-panel {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.07);
+      position: relative;
+      z-index: 60;
+    }
+
+    .admin-panel.is-visible {
+      display: block;
+    }
+
+    .admin-inner {
+      padding: 20px 0 24px;
+    }
+
+    .admin-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .admin-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .admin-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .admin-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .admin-grid {
+        grid-template-columns: 1.4fr 1fr 1.1fr 1.1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text-main);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .admin-output-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    @media (min-width: 900px) {
+      .admin-output-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .generated-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: var(--text-main);
+      word-break: break-all;
+      flex: 1;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .demo-bar {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    .demo-bar.is-visible {
+      display: block;
+    }
+
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .demo-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-paper);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .demo-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* =================================================================
+       SHARED AGENCY COMPONENTS & ANIMATION CHOREOGRAPHY
+       ================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14.5px;
+      padding: 13px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+      max-width: 100%;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .btn { white-space: nowrap; padding: 13px 22px; }
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary:hover {
+      filter: brightness(0.92);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--accent-secondary);
+    }
+
+    /* Header / Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+      border-bottom: 3px solid var(--accent-secondary);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-call-pill {
+      display: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    @media (min-width: 640px) {
+      .nav-call-pill { display: inline-flex; align-items: center; gap: 6px; }
+    }
+
+    /* Hero Choreography (0.0s -> 1.2s, max 1.8s total) */
+    @keyframes heroBgIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes lineReveal {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes subReveal {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes ctaPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes frameSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-section {
+      padding: 44px 0 56px;
+      animation: heroBgIn 0.5s var(--ease-out) both;
+    }
+
+    @media (min-width: 960px) {
+      .hero-section { padding: 72px 0 80px; }
+    }
+
+    .hero-line {
+      display: block;
+      opacity: 0;
+      animation: lineReveal 0.6s var(--ease-out) 0.3s forwards;
+    }
+
+    .hero-line.line-2 {
+      animation-delay: 0.42s;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      opacity: 0;
+      animation: subReveal 0.6s var(--ease-out) 0.7s forwards;
+    }
+
+    .hero-ctas {
+      opacity: 0;
+      animation: ctaPop 0.55s var(--ease-out) 1.0s forwards;
+    }
+
+    .hero-visual {
+      opacity: 0;
+      animation: frameSlideIn 0.6s var(--ease-out) 1.2s forwards;
+    }
+
+    /* Scroll Reveal (0.6s ease-out) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-section, .hero-line, .hero-sub, .hero-ctas, .hero-visual, .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* Clean Architectural [Real Business Photo] Frame */
+    .photo-frame {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: 0 14px 34px rgba(17, 24, 39, 0.05);
+    }
+
+    .photo-canvas {
+      position: relative;
+      width: 100%;
+      background:
+        linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        var(--bg-tint);
+      background-size: 28px 28px;
+      border: 1.5px dashed var(--border);
+      border-radius: calc(var(--radius-md) - 4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+    .ratio-16-10 { aspect-ratio: 16 / 10; }
+    .ratio-4-5 { aspect-ratio: 4 / 5; max-height: 460px; }
+    .ratio-3-4 { aspect-ratio: 3 / 4; max-height: 460px; }
+
+    .photo-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .photo-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      max-width: 280px;
+    }
+
+    .photo-dims {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .photo-badge-float {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--bg-paper);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* Section Spacing */
+    .section-block {
+      padding: 56px 0;
+    }
+
+    @media (min-width: 960px) {
+      .section-block { padding: 78px 0; }
+    }
+
+    .section-tint {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* Hero Layouts Per Theme */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-split {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .hero-split.is-wide-visual {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.8vw, 52px);
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-proof-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .hero-proof-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* Real Estate Banner Hero Variant */
+    .hero-architectural {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .hero-arch-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .hero-arch-top {
+        grid-template-columns: 1.3fr 0.7fr;
+      }
+    }
+
+    /* Metrics / Toppers Strip */
+    .metrics-strip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metric-cell {
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:nth-child(2n) { border-right: none; }
+
+    @media (min-width: 768px) {
+      .metric-cell { border-bottom: none; }
+      .metric-cell:nth-child(2n) { border-right: 1px solid var(--border); }
+      .metric-cell:last-child { border-right: none; }
+    }
+
+    .metric-num {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =================================================================
+       BESPOKE CONTENT MODULES (VARIED RHYTHMS PER INDUSTRY)
+       ================================================================= */
+
+    /* 1. Coaching: Academic Batch Ledger + Toppers Band */
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 840px) {
+      .ledger-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    .ledger-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ledger-item:hover {
+      border-left-color: var(--accent-secondary);
+      transform: translateY(-2px);
+    }
+
+    .ledger-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ledger-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-secondary);
+      margin-bottom: 4px;
+    }
+
+    .ledger-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ledger-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* 2. Clinic: Tabbed Treatment Directory Table */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .directory-list {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .directory-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .directory-row:last-child { border-bottom: none; }
+
+    @media (min-width: 768px) {
+      .directory-row {
+        grid-template-columns: 1.5fr 0.7fr auto;
+        gap: 20px;
+      }
+    }
+
+    .dir-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .dir-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .dir-price {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .dir-duration {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* 3. Real Estate: Flagship Feature + Horizontal Property Rows */
+    .property-featured {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: grid;
+      grid-template-columns: 1fr;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .property-featured {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .property-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .property-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-val {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .property-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 840px) {
+      .property-pair { grid-template-columns: 1fr 1fr; }
+    }
+
+    .property-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* 4. Restaurant: Signature Menu + Cart Adder */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 840px) {
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .menu-row {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .veg-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #1B4332;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .veg-dot::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1B4332;
+    }
+
+    /* 5. Salon: Dual-Column Atelier Rate Card */
+    .rate-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .rate-columns { grid-template-columns: 1fr 1fr; }
+    }
+
+    .rate-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px;
+    }
+
+    .rate-card-head {
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .rate-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .rate-line:last-child { border-bottom: none; }
+
+    /* Story / Proof Split + Reviews */
+    .proof-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .proof-split {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 48px;
+      }
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .check-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Reviews Editorial Layout */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 840px) {
+      .reviews-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+
+    .review-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .review-card.is-featured {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .review-card.is-featured .review-meta,
+    .review-card.is-featured .stars-row {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--accent-secondary);
+    }
+
+    .review-quote {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .review-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .review-meta strong {
+      display: block;
+      color: inherit;
+      font-size: 14px;
+    }
+
+    /* Booking / Conversion Section */
+    .booking-shell {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.05);
+    }
+
+    @media (min-width: 900px) {
+      .booking-shell { grid-template-columns: 0.9fr 1.1fr; }
+    }
+
+    .hero-split > *, .proof-split > *, .booking-shell > *, .property-featured > * {
+      min-width: 0;
+    }
+
+    .booking-info {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .booking-info { padding: 32px 28px; }
+    }
+
+    .booking-info h2 {
+      color: #FFFFFF;
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 10px;
+    }
+
+    .booking-info p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15px;
+    }
+
+    .info-detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .info-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .booking-form-wrap {
+      padding: 32px 28px;
+    }
+
+    .form-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .form-tab {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .form-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .booking-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .booking-form-grid { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: span 2; }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .sticky-mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .sticky-mobile-bar { display: none; }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #16191F;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 80;
+    }
+
+    @media (min-width: 768px) {
+      .toast { bottom: 26px; }
+    }
+
+    .toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body data-theme="coaching">
+
+  <!-- =================================================================
+       10-SECOND CLIENT LINK GENERATOR (?admin=1)
+       ================================================================= -->
+  <aside class="admin-panel" id="adminPanel" aria-label="Instant Client Demo Link Maker">
+    <div class="container admin-inner">
+      <div class="admin-head">
+        <div class="admin-title-wrap">
+          <span class="admin-badge">Tech Ishant Admin</span>
+          <h2 class="admin-title">Instant Client Demo Link Maker</h2>
+        </div>
+        <div class="admin-presets" aria-label="Quick Business Presets">
+          <button type="button" class="preset-chip" data-preset="coaching">Varma Commerce Classes</button>
+          <button type="button" class="preset-chip" data-preset="clinic">Dr. Mehta Dental Care</button>
+          <button type="button" class="preset-chip" data-preset="realestate">Shreeji Homes Realty</button>
+          <button type="button" class="preset-chip" data-preset="restaurant">Konkan Spice Kitchen</button>
+          <button type="button" class="preset-chip" data-preset="salon">Aura Hair Studio</button>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="field-group">
+          <label class="field-label" for="adminName">Client Business Name</label>
+          <input id="adminName" class="field-input" type="text" placeholder="e.g. Varma Commerce Classes" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adminType">Business Category</label>
+          <select id="adminType" class="field-select">
+            <option value="coaching">Coaching / Tuition</option>
+            <option value="clinic">Clinic / Doctor</option>
+            <option value="realestate">Real Estate / Builder</option>
+            <option value="restaurant">Restaurant / Cafe</option>
+            <option value="salon">Salon / Grooming Studio</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adminPhone">Client WhatsApp Number</label>
+          <input id="adminPhone" class="field-input" type="tel" placeholder="e.g. 9820123456" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="adminArea">Area / Landmark</label>
+          <input id="adminArea" class="field-input" type="text" placeholder="e.g. Mira Road" />
+        </div>
+      </div>
+
+      <div class="admin-output-bar">
+        <div class="generated-url-text" id="generatedUrlDisplay">https://...</div>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="copyDemoLinkBtn">Copy Custom Demo Link</button>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="openClientPreviewBtn">Open Client View</a>
+          <a href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" id="sendPitchWaBtn">Share Pitch on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Switcher Shown ONLY on Bare Root URL (Hidden on Personalized Client Links) -->
+  <div class="demo-bar" id="bareDemoBar">
+    <div class="container demo-bar-inner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="font-family:var(--font-display);font-size:13px;color:var(--text-main);">1-Link Multi-Business Demo</strong>
+        <div class="demo-tabs" id="demoThemeTabs">
+          <button type="button" class="demo-tab" data-switch="coaching">Coaching</button>
+          <button type="button" class="demo-tab" data-switch="clinic">Clinic</button>
+          <button type="button" class="demo-tab" data-switch="realestate">Real Estate</button>
+          <button type="button" class="demo-tab" data-switch="restaurant">Restaurant</button>
+          <button type="button" class="demo-tab" data-switch="salon">Salon</button>
+        </div>
+      </div>
+      <a href="?admin=1" class="btn btn-outline btn-sm" id="openAdminMakerLink">Open 10-Sec Link Maker</a>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       HEADER
+       ================================================================= -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-lockup">
+        <div class="brand-mark" id="brandMark">V</div>
+        <div class="brand-text">
+          <div class="brand-name" id="headerBrandName">Varma Commerce Classes</div>
+          <div class="brand-sub" id="headerBrandArea">Mira Road</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation"></nav>
+
+      <div class="nav-cta">
+        <a href="tel:+919820123456" class="nav-call-pill tabular" id="navCallBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="navPhoneLabel">+91 98201 23456</span>
+        </a>
+        <a href="#book" class="btn btn-primary btn-sm" id="navPrimaryCta">Book Free Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Dynamic Theme Mount Point -->
+    <div id="themeRoot"></div>
+  </main>
+
+  <!-- =================================================================
+       FOOTER
+       ================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-main);" id="footerBusinessName">Varma Commerce Classes</strong>
+        <span id="footerAddressLine"> — Near Station Road, Mira Road</span>
+        <div style="margin-top:4px;" id="footerHoursLine">Open Mon–Sat · 7:30 AM – 9:00 PM</div>
+      </div>
+      <div style="text-align:left;">
+        <div>Direct Helpline: <a href="tel:+919820123456" id="footerPhoneLink" style="color:var(--accent);font-weight:600;" class="tabular">+91 98201 23456</a></div>
+        <div style="margin-top:4px;font-weight:600;color:var(--text-main);">Designed &amp; developed by Tech Ishant</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       STICKY MOBILE BOTTOM ACTION BAR
+       ================================================================= -->
+  <div class="sticky-mobile-bar" role="region" aria-label="Quick Contact Actions">
+    <a href="tel:+919820123456" class="btn btn-outline" id="stickyCallBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>Call Now</span>
+    </a>
+    <a href="#book" class="btn btn-primary" id="stickyWaBtn" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span id="stickyWaLabel">WhatsApp Demo</span>
+    </a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------
+         HELPERS & SANITIZATION
+         ---------------------------------------------------------------- */
+      const VALID_TYPES = ['coaching', 'clinic', 'realestate', 'restaurant', 'salon'];
+
+      const THEME_COLORS = {
+        coaching:   { accent: '#13294B', secondary: '#B4832C' },
+        clinic:     { accent: '#0F5C5E', secondary: '#0F5C5E' },
+        realestate: { accent: '#1E293B', secondary: '#A67C37' },
+        restaurant: { accent: '#1B4332', secondary: '#B8502C' },
+        salon:      { accent: '#2B211D', secondary: '#A67B48' }
+      };
+
+      const PRESETS = {
+        coaching:   { name: 'Varma Commerce Classes', type: 'coaching',   phone: '919820123456', area: 'Mira Road' },
+        clinic:     { name: 'Dr. Mehta Dental Care',  type: 'clinic',     phone: '919820123456', area: 'Mira Road East' },
+        realestate: { name: 'Shreeji Homes Realty',   type: 'realestate', phone: '919820123456', area: 'Mira Road' },
+        restaurant: { name: 'Konkan Spice Kitchen',   type: 'restaurant', phone: '919820123456', area: 'Bhayandar West' },
+        salon:      { name: 'Aura Hair Studio',       type: 'salon',      phone: '919820123456', area: 'Thakur Complex, Kandivali' }
+      };
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizePhone(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '919820123456';
+        if (digits.length === 10) return '91' + digits;
+        if (digits.startsWith('0') && digits.length === 11) return '91' + digits.slice(1);
+        return digits;
+      }
+
+      function formatDisplayPhone(waDigits) {
+        const d = normalizePhone(waDigits);
+        if (d.length === 12 && d.startsWith('91')) {
+          return '+91 ' + d.slice(2, 7) + ' ' + d.slice(7);
+        }
+        return '+' + d;
+      }
+
+      function buildWaLink(phone, text) {
+        return 'https://wa.me/' + normalizePhone(phone) + '?text=' + encodeURIComponent(text);
+      }
+
+      function getInitials(name) {
+        const clean = String(name || 'T').trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (!words.length) return 'T';
+        return words[0].charAt(0).toUpperCase();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-shown');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('is-shown'), 2400);
+      }
+
+      /* ----------------------------------------------------------------
+         SVG ICONS (Zero Emojis)
+         ---------------------------------------------------------------- */
+      const ICONS = {
+        wa: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+        phone: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+        check: '<svg class="check-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+        camera: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+        clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      };
+
+      function starsRow(count) {
+        return '<div class="stars-row" aria-label="' + count + ' out of 5 stars">' + ICONS.star.repeat(count) + '</div>';
+      }
+
+      function photoFrame(ratioClass, label, dims, footerLeft, footerRight) {
+        return `
+          <div class="photo-frame">
+            <div class="photo-canvas ${ratioClass}">
+              <span class="photo-tag">${ICONS.camera} [Real Business Photo]</span>
+              <div class="photo-caption">${esc(label)}</div>
+              <div class="photo-dims">${esc(dims)}</div>
+            </div>
+            ${footerLeft ? `
+              <div class="photo-badge-float">
+                <span style="font-weight:600;color:var(--text-main);">${esc(footerLeft)}</span>
+                <span style="color:var(--accent);font-weight:700;" class="tabular">${esc(footerRight || '')}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      /* ----------------------------------------------------------------
+         5 BESPOKE INDUSTRY THEME BUILDERS
+         ---------------------------------------------------------------- */
+
+      function buildCoachingTheme(ctx) {
+        const { name, area, phone, displayPhone } = ctx;
+        const quickWa = buildWaLink(phone, `Namaste ${name} team, mujhe ${area} center par Free Demo Lecture aur batch timings ki details chahiye.`);
+
+        return {
+          title: `${name} | Commerce & CA Coaching in ${area}`,
+          nav: [
+            { href: '#results', label: 'Toppers Results' },
+            { href: '#batches', label: 'Batches & Fees' },
+            { href: '#reviews', label: 'Reviews' },
+            { href: '#book', label: 'Free Demo' }
+          ],
+          navCta: 'Book Free Demo',
+          stickyLabel: 'Free Demo on WhatsApp',
+          stickyHref: quickWa,
+          hours: `Mon–Sat · 7:30 AM – 9:00 PM | Sunday Doubt Clinic`,
+          address: `2nd Floor, Near Railway Station Road, ${area}`,
+          html: `
+            <section class="hero-section">
+              <div class="container hero-split">
+                <div>
+                  <div class="eyebrow">Academic Excellence · ${esc(area)}</div>
+                  <h1 class="hero-title">
+                    <span class="hero-line">Concept clarity se</span>
+                    <span class="hero-line line-2">Board Merit tak.</span>
+                  </h1>
+                  <p class="hero-desc hero-sub">
+                    ${esc(name)} mein har student par personal focus — limited 28-student batches, weekly written prelims, aur CA faculty guidance bina ratta maare.
+                  </p>
+                  <div class="hero-action-row hero-ctas">
+                    <a href="#book" class="btn btn-primary">${ICONS.wa} Book Free Demo Lecture on WhatsApp</a>
+                    <a href="tel:+${phone}" class="btn btn-outline">${ICONS.phone} Call ${esc(displayPhone)}</a>
+                  </div>
+                  <div class="hero-proof-inline hero-sub">
+                    <div class="hero-proof-item"><strong class="tabular">4.9 / 5</strong> Google Rating (310+ Parents)</div>
+                    <div class="hero-proof-item"><strong class="tabular">14+ Years</strong> ${esc(area)} Faculty</div>
+                    <div class="hero-proof-item"><strong>100%</strong> Printed Study Modules</div>
+                  </div>
+                </div>
+                <div class="hero-visual">
+                  ${photoFrame('ratio-4-3', `${name} — Main Classroom & Faculty Session`, 'Recommended: 1200 × 900 px (4:3)', 'HSC Board Topper Score', '96.4%')}
+                </div>
+              </div>
+            </section>
+
+            <section class="container reveal" id="results" style="padding-bottom:24px;">
+              <div class="metrics-strip">
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="96.4" data-decimals="1" data-suffix="%">0%</div>
+                  <div class="metric-label">Highest 12th HSC Score</div>
+                  <div class="metric-sub">Accounts 99 / 100 · ${esc(area)}</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="88" data-suffix="%">0%</div>
+                  <div class="metric-label">Students Above 85%</div>
+                  <div class="metric-sub">2025–26 Board Merit Batch</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="1240" data-suffix="+">0+</div>
+                  <div class="metric-label">Alumni Placed &amp; CA Cleared</div>
+                  <div class="metric-sub">Trusted by ${esc(area)} families</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="28">0</div>
+                  <div class="metric-label">Max Students Per Batch</div>
+                  <div class="metric-sub">1-on-1 notebook &amp; doubt check</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="batches">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">2026–27 Admissions Open</div>
+                  <h2>Structured Batches for School, Junior College &amp; CA</h2>
+                  <p>Morning aur afternoon flexible batches — college timings ke saath zero clash. Printed notes aur weekly parent SMS progress report included.</p>
+                </div>
+
+                <div class="ledger-grid">
+                  <article class="ledger-item reveal" data-stagger="0">
+                    <div>
+                      <div class="ledger-top">
+                        <div>
+                          <div class="ledger-tag">FYJC Foundation</div>
+                          <h3 style="font-size:20px;">11th Commerce (All Subjects)</h3>
+                        </div>
+                        <span class="ledger-price tabular">₹18,500 / yr</span>
+                      </div>
+                      <p style="font-size:14.5px;color:var(--text-muted);margin-top:10px;">
+                        Book-Keeping &amp; Accountancy, Economics, OCM, SP / Maths. Journal-entry basics se strong foundation.
+                      </p>
+                    </div>
+                    <div>
+                      <div class="ledger-meta">
+                        <span>Morning 7:30 AM &amp; Evening 4:00 PM</span>
+                        <span>3 Mock Tests / Month</span>
+                      </div>
+                      <div style="margin-top:14px;">
+                        <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="coBatch" data-select-val="11th Commerce (FYJC)">Select 11th Batch for Demo</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="ledger-item reveal" data-stagger="100">
+                    <div>
+                      <div class="ledger-top">
+                        <div>
+                          <div class="ledger-tag">SYJC Board Mastery</div>
+                          <h3 style="font-size:20px;">12th HSC Commerce</h3>
+                        </div>
+                        <span class="ledger-price tabular">₹24,000 / yr</span>
+                      </div>
+                      <p style="font-size:14.5px;color:var(--text-muted);margin-top:10px;">
+                        Full syllabus completion by November, 5 full-length Board Prelims, aur paper-presentation workshops.
+                      </p>
+                    </div>
+                    <div>
+                      <div class="ledger-meta">
+                        <span>Morning 7:15 AM &amp; Afternoon 3:30 PM</span>
+                        <span>Past 10-Yr Paper Bank</span>
+                      </div>
+                      <div style="margin-top:14px;">
+                        <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="coBatch" data-select-val="12th HSC Commerce">Select 12th Batch for Demo</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="ledger-item reveal" data-stagger="200">
+                    <div>
+                      <div class="ledger-top">
+                        <div>
+                          <div class="ledger-tag">Degree College</div>
+                          <h3 style="font-size:20px;">B.Com &amp; BMS (Sem I – VI)</h3>
+                        </div>
+                        <span class="ledger-price tabular">₹9,500 / sem</span>
+                      </div>
+                      <p style="font-size:14.5px;color:var(--text-muted);margin-top:10px;">
+                        Financial Accounting, Cost Accounting, Taxation, aur University exam-focused practical problem sets.
+                      </p>
+                    </div>
+                    <div>
+                      <div class="ledger-meta">
+                        <span>Morning &amp; Weekend Batches</span>
+                        <span>ATKT Special Support</span>
+                      </div>
+                      <div style="margin-top:14px;">
+                        <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="coBatch" data-select-val="B.Com / BMS">Select B.Com Batch for Demo</button>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="ledger-item reveal" data-stagger="300">
+                    <div>
+                      <div class="ledger-top">
+                        <div>
+                          <div class="ledger-tag">Professional Track</div>
+                          <h3 style="font-size:20px;">CA Foundation</h3>
+                        </div>
+                        <span class="ledger-price tabular">₹32,000 / full</span>
+                      </div>
+                      <p style="font-size:14.5px;color:var(--text-muted);margin-top:10px;">
+                        Accounting, Business Laws, Quantitative Aptitude &amp; Business Economics by practicing Chartered Accountants.
+                      </p>
+                    </div>
+                    <div>
+                      <div class="ledger-meta">
+                        <span>Daily 4 Hrs Intensive</span>
+                        <span>ICAI MTP &amp; RTP Series</span>
+                      </div>
+                      <div style="margin-top:14px;">
+                        <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="coBatch" data-select-val="CA Foundation">Select CA Foundation Demo</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block section-tint">
+              <div class="container proof-split">
+                <div class="reveal">
+                  ${photoFrame('ratio-4-3', `${name} — Toppers Felicitation & Study Desk`, 'Recommended: 1200 × 900 px (4:3)', 'Parent Satisfaction', '98%')}
+                </div>
+                <div class="reveal">
+                  <div class="eyebrow">Why Parents in ${esc(area)} Trust Us</div>
+                  <h2 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:14px;">Pehle 2 Demo Lectures Free — Tabhi Admission Lein</h2>
+                  <p style="color:var(--text-muted);">Bina pressure ke teaching quality, notes aur classroom discipline khud verify karein. Har Sunday one-on-one doubt session free rehta hai.</p>
+                  <ul class="check-list">
+                    <li>${ICONS.check}<span>Chapter-wise printed summary booklets &amp; solved board papers</span></li>
+                    <li>${ICONS.check}<span>Parents ko har Sunday test marks aur attendance ka WhatsApp update</span></li>
+                    <li>${ICONS.check}<span>Walking distance from ${esc(area)} main station &amp; bus stop</span></li>
+                  </ul>
+                  <a href="#book" class="btn btn-primary">${ICONS.wa} Book Your Free Trial Seat</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="reviews">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Verified Google Reviews</div>
+                  <h2>Parents &amp; Toppers from ${esc(area)}</h2>
+                </div>
+                <div class="reviews-grid">
+                  <article class="review-card is-featured reveal" data-stagger="0">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "11th mein Accounts ka base weak tha, par ${esc(name)} mein sir ne har journal entry itni clear karayi ki 12th HSC Board mein 95/100 aaye. Weekly prelims ne exam ka darr khatam kar diya."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Rohan Kulkarni — 94.6% HSC</strong>
+                      <span>${esc(area)} · Verified Student</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="100">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Sabse acchi baat hai batch size chhota hai. Har Sunday ko test ka score WhatsApp par mil jata hai, isliye parents ko bhi tension nahi rehti."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Sunita Deshmukh</strong>
+                      <span>Parent (12th Commerce) · ${esc(area)}</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="200">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "CA Foundation ke liye Kahin aur travel karne ki zaroorat nahi padi. ICAI pattern mock papers aur Law revision sessions bahut helpful rahe."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Priya Nair</strong>
+                      <span>CA Foundation Cleared · ${esc(area)}</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="book" style="padding-top:10px;">
+              <div class="container">
+                <div class="booking-shell reveal">
+                  <div class="booking-info">
+                    <div>
+                      <div class="eyebrow" style="color:rgba(255,255,255,0.8);">Zero-Obligation Trial</div>
+                      <h2>Book Free Demo Lecture on WhatsApp</h2>
+                      <p>Student ki class aur timing select karein — seedha ${esc(name)} ke admission desk par instant slot confirmation milega.</p>
+                    </div>
+                    <div class="info-detail-list">
+                      <div class="info-detail-item">${ICONS.pin}<span>Near Station Road, ${esc(area)}</span></div>
+                      <div class="info-detail-item">${ICONS.clock}<span>Morning 7:30 AM – Night 9:00 PM</span></div>
+                      <div class="info-detail-item">${ICONS.phone}<span class="tabular">${esc(displayPhone)}</span></div>
+                    </div>
+                  </div>
+                  <div class="booking-form-wrap">
+                    <form class="wa-dynamic-form" data-form-type="coaching">
+                      <div class="booking-form-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="coName">Student Full Name</label>
+                          <input id="coName" class="field-input" type="text" required placeholder="e.g. Aarav Sharma" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="coPhone">Parent / Student Mobile</label>
+                          <input id="coPhone" class="field-input" type="tel" required placeholder="10-digit number" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="coBatch">Target Batch</label>
+                          <select id="coBatch" class="field-select">
+                            <option value="11th Commerce (FYJC)">11th Commerce (FYJC)</option>
+                            <option value="12th HSC Commerce">12th HSC Commerce</option>
+                            <option value="B.Com / BMS">B.Com / BMS</option>
+                            <option value="CA Foundation">CA Foundation</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="coSlot">Preferred Timing</label>
+                          <select id="coSlot" class="field-select">
+                            <option value="Morning (7:30 AM – 9:30 AM)">Morning (7:30 AM – 9:30 AM)</option>
+                            <option value="Afternoon (3:30 PM – 5:30 PM)">Afternoon (3:30 PM – 5:30 PM)</option>
+                            <option value="Evening (6:00 PM – 8:00 PM)">Evening (6:00 PM – 8:00 PM)</option>
+                          </select>
+                        </div>
+                        <div class="field-group span-2">
+                          <button type="submit" class="btn btn-primary" style="width:100%;">
+                            ${ICONS.wa} Book Free Demo Lecture on WhatsApp
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `
+        };
+      }
+
+      function buildClinicTheme(ctx) {
+        const { name, area, phone, displayPhone } = ctx;
+        const quickWa = buildWaLink(phone, `Namaste ${name} desk, mujhe ${area} clinic par doctor appointment book karna hai.`);
+
+        const treatments = [
+          { cat: 'general', title: 'Specialist Consultation & Check-up', desc: 'Detailed diagnosis, digital scan review & clear treatment roadmap.', price: '₹500', dur: '20 Min' },
+          { cat: 'general', title: 'Ultrasonic Scaling & Polishing', desc: 'Gentle tartar removal and stain cleaning with sterile instruments.', price: '₹1,200', dur: '30 Min' },
+          { cat: 'procedures', title: 'Single-Sitting Root Canal (RCT)', desc: 'Rotary endodontic pain-free RCT with digital X-ray check.', price: '₹4,500', dur: '45 Min' },
+          { cat: 'procedures', title: 'Zirconia Crown & Cap Fitting', desc: 'Natural tooth-shade metal-free crown with 5-year lab warranty.', price: '₹6,500', dur: '2 Visits' },
+          { cat: 'cosmetic', title: 'Smile Alignment & Clear Aligners', desc: '3D scan preview for invisible teeth straightening.', price: '₹28,000*', dur: 'Custom' },
+          { cat: 'cosmetic', title: 'In-Clinic Laser Whitening', desc: 'Safe enamel-friendly brightening in a single session.', price: '₹5,500', dur: '45 Min' }
+        ];
+
+        const rowsHtml = treatments.map((t) => `
+          <div class="directory-row" data-cat="${t.cat}">
+            <div>
+              <div class="dir-title">${esc(t.title)}</div>
+              <div class="dir-desc">${esc(t.desc)}</div>
+            </div>
+            <div>
+              <div class="dir-price tabular">${esc(t.price)}</div>
+              <div class="dir-duration">${esc(t.dur)}</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="clTreatment" data-select-val="${esc(t.title)}">Book Slot</button>
+            </div>
+          </div>
+        `).join('');
+
+        return {
+          title: `${name} | Trusted Healthcare & Clinic in ${area}`,
+          nav: [
+            { href: '#metrics', label: 'Clinic Standards' },
+            { href: '#treatments', label: 'Treatments & Fees' },
+            { href: '#reviews', label: 'Patient Reviews' },
+            { href: '#book', label: 'Appointment' }
+          ],
+          navCta: 'Book Appointment',
+          stickyLabel: 'Book on WhatsApp',
+          stickyHref: quickWa,
+          hours: `Mon–Sat · 10:00 AM – 1:30 PM & 5:30 PM – 9:30 PM`,
+          address: `Shop 4, Ground Floor, Main Road, ${area}`,
+          html: `
+            <section class="hero-section">
+              <div class="container hero-split">
+                <div>
+                  <div class="eyebrow">Verified Clinical Care · ${esc(area)}</div>
+                  <h1 class="hero-title">
+                    <span class="hero-line">Sahi diagnosis,</span>
+                    <span class="hero-line line-2">bina jaldbazi ke.</span>
+                  </h1>
+                  <p class="hero-desc hero-sub">
+                    ${esc(name)} mein gentle care, transparent fee structure, aur 100% autoclaved sterilization. Priority WhatsApp slot book karein taaki waiting room mein time waste na ho.
+                  </p>
+                  <div class="hero-action-row hero-ctas">
+                    <a href="#book" class="btn btn-primary">${ICONS.wa} Book Appointment on WhatsApp</a>
+                    <a href="tel:+${phone}" class="btn btn-outline">${ICONS.phone} Call ${esc(displayPhone)}</a>
+                  </div>
+                  <div class="hero-proof-inline hero-sub">
+                    <div class="hero-proof-item"><strong>Morning:</strong> 10:00 AM – 1:30 PM</div>
+                    <div class="hero-proof-item"><strong>Evening:</strong> 5:30 PM – 9:30 PM</div>
+                    <div class="hero-proof-item"><strong>Sunday:</strong> By Appointment</div>
+                  </div>
+                </div>
+                <div class="hero-visual">
+                  ${photoFrame('ratio-4-5', `${name} — Consultation Desk & Sterile Operatory`, 'Recommended: 960 × 1200 px (4:5)', 'Today OPD Status', 'Open · Same-Day Slots')}
+                </div>
+              </div>
+            </section>
+
+            <section class="container reveal" id="metrics" style="padding-bottom:24px;">
+              <div class="metrics-strip">
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="4.9" data-decimals="1" data-suffix=" ★">0</div>
+                  <div class="metric-label">Google Patient Rating</div>
+                  <div class="metric-sub">Verified ${esc(area)} clinic</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="485" data-suffix="+">0+</div>
+                  <div class="metric-label">Google Patient Reviews</div>
+                  <div class="metric-sub">Consistent family care</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="12" data-suffix="+ Yrs">0</div>
+                  <div class="metric-label">Clinical Experience</div>
+                  <div class="metric-sub">Evidence-backed protocols</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="15" data-suffix=" Min">0</div>
+                  <div class="metric-label">Avg Priority Wait Time</div>
+                  <div class="metric-sub">Pre-booked WhatsApp slots</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="treatments">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Transparent Treatment Directory</div>
+                  <h2>Treatments &amp; Starting Consultation Fees</h2>
+                  <p>Har treatment shuru karne se pehle written estimate aur options explain kiye jaate hain — koi hidden charges nahi.</p>
+                </div>
+
+                <div class="filter-pills reveal" role="tablist" aria-label="Treatment Categories">
+                  <button type="button" class="filter-pill is-active" data-filter="all">All Treatments</button>
+                  <button type="button" class="filter-pill" data-filter="general">Consultations &amp; Care</button>
+                  <button type="button" class="filter-pill" data-filter="procedures">Root Canal &amp; Crowns</button>
+                  <button type="button" class="filter-pill" data-filter="cosmetic">Cosmetic &amp; Aligners</button>
+                </div>
+
+                <div class="directory-list reveal" id="clinicDirectory">
+                  ${rowsHtml}
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block section-tint">
+              <div class="container proof-split">
+                <div class="reveal">
+                  ${photoFrame('ratio-4-3', `${name} — Doctor Portrait & Patient Counselling`, 'Recommended: 1200 × 900 px (4:3)', 'Sterilization Grade', '7-Step Autoclave')}
+                </div>
+                <div class="reveal">
+                  <div class="eyebrow">Patient Safety First</div>
+                  <h2 style="font-size:clamp(26px,3.2vw,34px);margin-bottom:14px;">Clean Clinic, Calm Doctor, Clear Guidance</h2>
+                  <p style="color:var(--text-muted);">Patients aksar unnecessary procedures se darte hain. Yahan sirf wahi treatment suggest hota hai jo actually zaroori hai.</p>
+                  <ul class="check-list">
+                    <li>${ICONS.check}<span>100% sealed single-use consumables &amp; B-Class Autoclave pouches</span></li>
+                    <li>${ICONS.check}<span>Digital low-radiation X-rays shown live on chairside screen</span></li>
+                    <li>${ICONS.check}<span>Easy ground-floor access for senior citizens in ${esc(area)}</span></li>
+                  </ul>
+                  <a href="#book" class="btn btn-primary">${ICONS.wa} Book Your Slot Now</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="reviews">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Patient Feedback</div>
+                  <h2>Trusted by Families Across ${esc(area)}</h2>
+                </div>
+                <div class="reviews-grid">
+                  <article class="review-card is-featured reveal" data-stagger="0">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Mujhe dard ka bahut darr tha, par ${esc(name)} mein doctor ne poora procedure step-by-step samjhaya. Bilkul pain-free experience raha aur fees pehle hi clear bata di thi."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Sneha Patwardhan</strong>
+                      <span>${esc(area)} · Verified Google Review</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="100">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "WhatsApp par morning slot book kiya tha, exactly 10:15 par number aa gaya. Clinic bahut hygienic aur well-maintained hai."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Farhan Merchant</strong>
+                      <span>${esc(area)} · Verified Patient</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="200">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Mere parents ke liye ground-floor clinic bahut convenient hai. Doctor har query patience ke saath sunte hain."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Anjali Joshi</strong>
+                      <span>${esc(area)} · Family Care</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="book" style="padding-top:10px;">
+              <div class="container">
+                <div class="booking-shell reveal">
+                  <div class="booking-info">
+                    <div>
+                      <div class="eyebrow" style="color:rgba(255,255,255,0.8);">Priority OPD Desk</div>
+                      <h2>Book Appointment on WhatsApp</h2>
+                      <p>Apna preferred time aur concern select karein — reception desk aapko 5 minute mein slot confirm karega.</p>
+                    </div>
+                    <div class="info-detail-list">
+                      <div class="info-detail-item">${ICONS.pin}<span>Shop 4, Main Road, ${esc(area)}</span></div>
+                      <div class="info-detail-item">${ICONS.clock}<span>10:00–1:30 PM &amp; 5:30–9:30 PM</span></div>
+                      <div class="info-detail-item">${ICONS.phone}<span class="tabular">${esc(displayPhone)}</span></div>
+                    </div>
+                  </div>
+                  <div class="booking-form-wrap">
+                    <form class="wa-dynamic-form" data-form-type="clinic">
+                      <div class="booking-form-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="clPatient">Patient Name</label>
+                          <input id="clPatient" class="field-input" type="text" required placeholder="e.g. Rajesh Verma" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="clPhone">Mobile Number</label>
+                          <input id="clPhone" class="field-input" type="tel" required placeholder="10-digit number" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="clTreatment">Treatment / Concern</label>
+                          <select id="clTreatment" class="field-select">
+                            <option value="Specialist Consultation & Check-up">Specialist Consultation &amp; Check-up</option>
+                            <option value="Ultrasonic Scaling & Polishing">Ultrasonic Scaling &amp; Polishing</option>
+                            <option value="Single-Sitting Root Canal (RCT)">Single-Sitting Root Canal (RCT)</option>
+                            <option value="Zirconia Crown & Cap Fitting">Zirconia Crown &amp; Cap Fitting</option>
+                            <option value="Smile Alignment & Clear Aligners">Smile Alignment &amp; Clear Aligners</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="clSlot">Preferred OPD Slot</label>
+                          <select id="clSlot" class="field-select">
+                            <option value="Today Morning (10:00 AM – 1:30 PM)">Today Morning (10:00 AM – 1:30 PM)</option>
+                            <option value="Today Evening (5:30 PM – 9:30 PM)">Today Evening (5:30 PM – 9:30 PM)</option>
+                            <option value="Tomorrow Morning">Tomorrow Morning</option>
+                            <option value="Tomorrow Evening">Tomorrow Evening</option>
+                          </select>
+                        </div>
+                        <div class="field-group span-2">
+                          <button type="submit" class="btn btn-primary" style="width:100%;">
+                            ${ICONS.wa} Book Appointment on WhatsApp
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `
+        };
+      }
+
+      function buildRealEstateTheme(ctx) {
+        const { name, area, phone, displayPhone } = ctx;
+        const quickWa = buildWaLink(phone, `Namaste ${name}, mujhe ${area} ki verified properties aur site visit slots ki details chahiye.`);
+
+        return {
+          title: `${name} | RERA Verified Properties in ${area}`,
+          nav: [
+            { href: '#highlights', label: 'Area Highlights' },
+            { href: '#properties', label: 'Featured Properties' },
+            { href: '#reviews', label: 'Homebuyers' },
+            { href: '#book', label: 'Site Visit' }
+          ],
+          navCta: 'Book Site Visit',
+          stickyLabel: 'Site Visit on WhatsApp',
+          stickyHref: quickWa,
+          hours: `Open All Days · 10:00 AM – 8:00 PM (Site Visits Active)`,
+          address: `1st Floor, Corporate Arcade, ${area}`,
+          html: `
+            <section class="hero-section">
+              <div class="container hero-architectural">
+                <div class="hero-arch-top">
+                  <div>
+                    <div class="eyebrow">RERA Registered Advisory · ${esc(area)}</div>
+                    <h1 class="hero-title" style="margin-bottom:12px;">
+                      <span class="hero-line">Clear title homes,</span>
+                      <span class="hero-line line-2">zero hidden surprise.</span>
+                    </h1>
+                    <p class="hero-desc hero-sub" style="margin-bottom:0;">
+                      ${esc(name)} ke saath ${esc(area)} aur Western Suburbs ke top verified residential &amp; commercial projects explore karein — direct builder inventory, bank loan tie-ups, aur guided site visits.
+                    </p>
+                  </div>
+                  <div class="hero-ctas" style="display:flex;flex-direction:column;gap:10px;">
+                    <a href="#book" class="btn btn-primary">${ICONS.wa} Book Site Visit on WhatsApp</a>
+                    <a href="#properties" class="btn btn-outline">Explore Featured Inventory</a>
+                  </div>
+                </div>
+                <div class="hero-visual">
+                  ${photoFrame('ratio-16-10', `${name} — Signature Project Elevation & Sample Flat Showcase`, 'Recommended: 1440 × 900 px (16:10)', `Prime Micro-Market: ${area}`, 'Ready & Under-Construction')}
+                </div>
+              </div>
+            </section>
+
+            <section class="container reveal" id="highlights" style="padding-bottom:24px;">
+              <div class="metrics-strip">
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="18" data-suffix="+">0+</div>
+                  <div class="metric-label">RERA Verified Projects</div>
+                  <div class="metric-sub">Direct builder &amp; resale options</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="4.3" data-decimals="1" data-suffix="%">0%</div>
+                  <div class="metric-label">Avg Annual Rental Yield</div>
+                  <div class="metric-sub">High-demand ${esc(area)} pockets</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="5" data-suffix=" Min">0</div>
+                  <div class="metric-label">Metro &amp; Highway Access</div>
+                  <div class="metric-sub">Western Express connectivity</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="340" data-suffix="+">0+</div>
+                  <div class="metric-label">Families Settled</div>
+                  <div class="metric-sub">Complete paper &amp; loan support</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="properties">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Curated Inventory</div>
+                  <h2>Featured Residences &amp; Commercial Spaces in ${esc(area)}</h2>
+                  <p>Har listing OC / MahaRERA status, exact carpet area, aur all-inclusive cost sheet ke saath verified hai.</p>
+                </div>
+
+                <article class="property-featured reveal">
+                  <div style="padding:14px;">
+                    ${photoFrame('ratio-4-3', `Flagship 2 & 3 BHK Sky Deck Residences — ${area}`, 'Recommended: 1200 × 900 px (4:3)')}
+                  </div>
+                  <div class="property-body">
+                    <div>
+                      <div class="ledger-tag">Flagship Project · MahaRERA Approved</div>
+                      <h3 style="font-size:24px;margin-bottom:8px;">The Crest Deck Residences, ${esc(area)}</h3>
+                      <p style="font-size:14.5px;color:var(--text-muted);">
+                        Spacious Vastu-compliant homes with rooftop fitness deck, podium parking, aur 4 minutes walking access to upcoming Metro station.
+                      </p>
+                    </div>
+                    <div class="property-specs">
+                      <div>
+                        <div class="spec-label">Configuration</div>
+                        <div class="spec-val">2 &amp; 3 BHK</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Carpet Area</div>
+                        <div class="spec-val tabular">742 – 1,060 sq.ft</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Starting Price</div>
+                        <div class="spec-val tabular" style="color:var(--accent);">₹1.12 Cr*</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                      <button type="button" class="btn btn-primary btn-sm quick-select-btn" data-select-field="reConfig" data-select-val="2 BHK / 3 BHK Deck Residence">Book Sample Flat Visit</button>
+                      <a href="${buildWaLink(phone, `Namaste ${name}, mujhe The Crest Deck Residences (${area}) ka floor plan aur all-inclusive cost sheet WhatsApp karein.`)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Get Floor Plan PDF</a>
+                    </div>
+                  </div>
+                </article>
+
+                <div class="property-pair">
+                  <article class="property-card reveal" data-stagger="0">
+                    <div>
+                      <div class="ledger-tag">Ready-to-Move (OC Received)</div>
+                      <h3 style="font-size:20px;margin-bottom:8px;">1 &amp; 2 BHK Smart Urban Homes</h3>
+                      <p style="font-size:14px;color:var(--text-muted);">Zero GST ready possession flats near schools, market &amp; hospital belt in ${esc(area)}.</p>
+                    </div>
+                    <div class="property-specs">
+                      <div>
+                        <div class="spec-label">Carpet</div>
+                        <div class="spec-val tabular">468 – 645 sq.ft</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Possession</div>
+                        <div class="spec-val">Immediate</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Price</div>
+                        <div class="spec-val tabular" style="color:var(--accent);">₹68 L*</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="reConfig" data-select-val="1 BHK / 2 BHK Ready Possession">Enquire Ready Flats</button>
+                  </article>
+
+                  <article class="property-card reveal" data-stagger="120">
+                    <div>
+                      <div class="ledger-tag">High-Street Commercial</div>
+                      <h3 style="font-size:20px;margin-bottom:8px;">Main Road Retail Shops &amp; Clinics</h3>
+                      <p style="font-size:14px;color:var(--text-muted);">High-visibility double-height frontage suited for clinics, coaching, pharmacies &amp; showrooms.</p>
+                    </div>
+                    <div class="property-specs">
+                      <div>
+                        <div class="spec-label">Area</div>
+                        <div class="spec-val tabular">320 – 850 sq.ft</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Frontage</div>
+                        <div class="spec-val">14 ft Clear</div>
+                      </div>
+                      <div>
+                        <div class="spec-label">Price</div>
+                        <div class="spec-val tabular" style="color:var(--accent);">₹95 L*</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="reConfig" data-select-val="Commercial Shop / Office">Enquire Commercial Space</button>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block section-tint" id="reviews">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Buyer Stories</div>
+                  <h2>Honest Advisory From Search to Registration</h2>
+                </div>
+                <div class="reviews-grid">
+                  <article class="review-card is-featured reveal" data-stagger="0">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "${esc(name)} ne hamare budget ke hisaab se sirf 3 genuine projects dikhaye — zero timepass. Bank loan sanction aur registration dono smooth complete ho gaye."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Siddharth &amp; Meera Nair</strong>
+                      <span>2 BHK Homebuyers · ${esc(area)}</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="100">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Cost sheet mein stamp duty se lekar society charges tak sab day-one par transparent tha. ${esc(area)} mein sabse reliable property team."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Karan Malhotra</strong>
+                      <span>Investor · ${esc(area)}</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="200">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Ready-to-move 1 BHK lena tha with OC. Title check aur society NOC bina delay karwa diya."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Neha Sawant</strong>
+                      <span>Homeowner · ${esc(area)}</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="book">
+              <div class="container">
+                <div class="booking-shell reveal">
+                  <div class="booking-info">
+                    <div>
+                      <div class="eyebrow" style="color:rgba(255,255,255,0.8);">Guided Project Tour</div>
+                      <h2>Book Site Visit on WhatsApp</h2>
+                      <p>Apna configuration aur budget batayein — ${esc(name)} aapko top 3 matching options ki brochures aur pick-up site visit schedule bhejega.</p>
+                    </div>
+                    <div class="info-detail-list">
+                      <div class="info-detail-item">${ICONS.pin}<span>Corporate Arcade, ${esc(area)}</span></div>
+                      <div class="info-detail-item">${ICONS.clock}<span>Daily 10:00 AM – 8:00 PM</span></div>
+                      <div class="info-detail-item">${ICONS.phone}<span class="tabular">${esc(displayPhone)}</span></div>
+                    </div>
+                  </div>
+                  <div class="booking-form-wrap">
+                    <form class="wa-dynamic-form" data-form-type="realestate">
+                      <div class="booking-form-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="reBuyer">Your Name</label>
+                          <input id="reBuyer" class="field-input" type="text" required placeholder="e.g. Vivek Shetty" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="rePhone">Mobile Number</label>
+                          <input id="rePhone" class="field-input" type="tel" required placeholder="10-digit number" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="reConfig">Property Type</label>
+                          <select id="reConfig" class="field-select">
+                            <option value="2 BHK / 3 BHK Deck Residence">2 BHK / 3 BHK Deck Residence</option>
+                            <option value="1 BHK / 2 BHK Ready Possession">1 BHK / 2 BHK Ready Possession</option>
+                            <option value="Commercial Shop / Office">Commercial Shop / Office</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="reBudget">Budget &amp; Visit Day</label>
+                          <select id="reBudget" class="field-select">
+                            <option value="₹65L – ₹95L · This Weekend">₹65L – ₹95L · This Weekend</option>
+                            <option value="₹95L – ₹1.4Cr · This Weekend">₹95L – ₹1.4Cr · This Weekend</option>
+                            <option value="₹1.4Cr+ · Weekday Evening">₹1.4Cr+ · Weekday Evening</option>
+                          </select>
+                        </div>
+                        <div class="field-group span-2">
+                          <button type="submit" class="btn btn-primary" style="width:100%;">
+                            ${ICONS.wa} Book Site Visit on WhatsApp
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `
+        };
+      }
+
+      function buildRestaurantTheme(ctx) {
+        const { name, area, phone, displayPhone } = ctx;
+        const quickWa = buildWaLink(phone, `Namaste ${name}, mujhe ${area} outlet par table book / food order karna hai.`);
+
+        const menuItems = [
+          { cat: 'starters', name: 'Charcoal Paneer Tikka Platter', desc: 'Smoky tandoor cottage cheese, mint chutney & pickled onions.', price: 290 },
+          { cat: 'starters', name: 'Crispy Konkan Masala Prawns / Veg', desc: 'Curry-leaf tadka & crushed black pepper dry roast.', price: 340 },
+          { cat: 'mains', name: 'Maharaja Family Special Thali', desc: '2 sabzis, dal tadka, jeera rice, 3 butter rotis, farsan & sweet.', price: 360 },
+          { cat: 'mains', name: 'Handi Dum Biryani (Clay Pot)', desc: 'Long-grain basmati slow-cooked with saffron & raita.', price: 310 },
+          { cat: 'combos', name: '4-Person Family Mehfil Combo', desc: '1 starter, 2 mains, 8 assorted breads, pulao & 4 chaas.', price: 1190 },
+          { cat: 'beverages', name: 'Fresh Kokum & Solkadhi Pitcher', desc: 'Chilled coastal digestive crafted fresh daily.', price: 140 }
+        ];
+
+        const menuHtml = menuItems.map((m) => `
+          <div class="menu-row" data-menu-cat="${m.cat}">
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16.5px;">
+                <span class="veg-dot" aria-hidden="true"></span>${esc(m.name)}
+              </div>
+              <div style="font-size:13.5px;color:var(--text-muted);margin-top:4px;">${esc(m.desc)}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--accent);" class="tabular">₹${m.price}</div>
+              <button type="button" class="btn btn-outline btn-sm add-dish-btn" data-dish="${esc(m.name)}" data-price="${m.price}" style="margin-top:6px;">+ Add</button>
+            </div>
+          </div>
+        `).join('');
+
+        return {
+          title: `${name} | Family Dining & Catering in ${area}`,
+          nav: [
+            { href: '#menu', label: 'Signature Menu' },
+            { href: '#party', label: 'Family & Party' },
+            { href: '#reviews', label: 'Reviews' },
+            { href: '#book', label: 'Order / Table' }
+          ],
+          navCta: 'Order / Book Table',
+          stickyLabel: '1-Tap WhatsApp Order',
+          stickyHref: quickWa,
+          hours: `Open Daily · 11:30 AM – 11:30 PM (Dine-in & Takeaway)`,
+          address: `Ground Floor, Food Plaza Street, ${area}`,
+          html: `
+            <section class="hero-section">
+              <div class="container hero-split">
+                <div>
+                  <div class="eyebrow">Fresh Kitchen · ${esc(area)}</div>
+                  <h1 class="hero-title">
+                    <span class="hero-line">Taza masala,</span>
+                    <span class="hero-line line-2">ghar jaisa swad.</span>
+                  </h1>
+                  <p class="hero-desc hero-sub">
+                    ${esc(name)} mein roz taza pishe masale, cozy AC family seating, aur zero delivery-app commission — seedha kitchen se table book karein ya 1-tap WhatsApp parcel order karein.
+                  </p>
+                  <div class="hero-action-row hero-ctas">
+                    <a href="#book" class="btn btn-secondary">${ICONS.wa} 1-Tap WhatsApp Order</a>
+                    <a href="#book" class="btn btn-primary" id="jumpTableTabBtn">Reserve a Family Table</a>
+                  </div>
+                  <div class="hero-proof-inline hero-sub">
+                    <div class="hero-proof-item"><strong>100%</strong> Hygienic Open Kitchen</div>
+                    <div class="hero-proof-item"><strong>20 Min</strong> Direct Takeaway</div>
+                    <div class="hero-proof-item"><strong>AC Hall:</strong> Upto 65 Guests</div>
+                  </div>
+                </div>
+                <div class="hero-visual">
+                  ${photoFrame('ratio-4-3', `${name} — Signature Thali & Family Dining Hall`, 'Recommended: 1200 × 900 px (4:3)', 'Direct Kitchen Order', '0% Aggregator Markup')}
+                </div>
+              </div>
+            </section>
+
+            <section class="container reveal" id="party" style="padding-bottom:24px;">
+              <div class="metrics-strip">
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="4.8" data-decimals="1" data-suffix=" ★">0</div>
+                  <div class="metric-label">Google Dining Rating</div>
+                  <div class="metric-sub">Loved by ${esc(area)} foodies</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="65" data-suffix="+">0+</div>
+                  <div class="metric-label">AC Family Dining Seats</div>
+                  <div class="metric-sub">Separate family &amp; party zone</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="250" data-suffix=" Pax">0</div>
+                  <div class="metric-label">Catering &amp; Party Orders</div>
+                  <div class="metric-sub">Birthdays, pooja &amp; corporate</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="20" data-suffix=" Min">0</div>
+                  <div class="metric-label">Parcel Pickup Speed</div>
+                  <div class="metric-sub">Hot spill-proof packing</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="menu">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Freshly Prepared Daily</div>
+                  <h2>Signature Menu — Direct Kitchen Rates</h2>
+                  <p>Neeche kisi bhi dish par <strong>+ Add</strong> dabaiye — aapka WhatsApp order automatically neeche ready ho jayega.</p>
+                </div>
+
+                <div class="filter-pills reveal" role="tablist" aria-label="Menu Categories">
+                  <button type="button" class="filter-pill is-active" data-menu-filter="all">All Dishes</button>
+                  <button type="button" class="filter-pill" data-menu-filter="starters">Starters</button>
+                  <button type="button" class="filter-pill" data-menu-filter="mains">Mains &amp; Thalis</button>
+                  <button type="button" class="filter-pill" data-menu-filter="combos">Family Combos</button>
+                  <button type="button" class="filter-pill" data-menu-filter="beverages">Beverages</button>
+                </div>
+
+                <div class="menu-grid reveal" id="restaurantMenuGrid">
+                  ${menuHtml}
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block section-tint" id="reviews">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Guest Love</div>
+                  <h2>Why ${esc(area)} Families Celebrate Here</h2>
+                </div>
+                <div class="reviews-grid">
+                  <article class="review-card is-featured reveal" data-stagger="0">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Weekend par family dinner ke liye table WhatsApp par reserve kiya tha. Maharaja Thali aur Handi Biryani ka swad lajawab tha, bilkul ghar jaisa clean khana."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Rakesh &amp; Kavita Shetty</strong>
+                      <span>${esc(area)} · Weekend Family Dine-in</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="100">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Daughter ke birthday par 45 guests ka party order diya tha. Time par garam khana aur taste sabko bahut pasand aaya."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Manish Agarwal</strong>
+                      <span>Party Order · ${esc(area)}</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="200">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Delivery apps se sasta direct WhatsApp takeaway milta hai aur packaging bilkul leak-proof rehti hai."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Pooja Nair</strong>
+                      <span>Regular Takeaway · ${esc(area)}</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="book">
+              <div class="container">
+                <div class="booking-shell reveal">
+                  <div class="booking-info">
+                    <div>
+                      <div class="eyebrow" style="color:rgba(255,255,255,0.8);">Table Hum Rakhenge</div>
+                      <h2>1-Tap Order ya Party Table Book Karein</h2>
+                      <p>Menu se dishes add karein ya family dinner / birthday table book karein — seedha kitchen manager ko WhatsApp message jayega.</p>
+                    </div>
+                    <div class="info-detail-list">
+                      <div class="info-detail-item">${ICONS.pin}<span>Food Plaza Street, ${esc(area)}</span></div>
+                      <div class="info-detail-item">${ICONS.clock}<span>Daily 11:30 AM – 11:30 PM</span></div>
+                      <div class="info-detail-item">${ICONS.phone}<span class="tabular">${esc(displayPhone)}</span></div>
+                    </div>
+                  </div>
+                  <div class="booking-form-wrap">
+                    <div class="form-tabs" role="tablist">
+                      <button type="button" class="form-tab is-active" data-res-mode="order" id="tabOrderBtn">1-Tap WhatsApp Order</button>
+                      <button type="button" class="form-tab" data-res-mode="table" id="tabTableBtn">Party / Table Booking</button>
+                    </div>
+                    <form class="wa-dynamic-form" data-form-type="restaurant">
+                      <input type="hidden" id="resMode" value="order" />
+                      <div class="booking-form-grid" id="resOrderFields">
+                        <div class="field-group span-2">
+                          <label class="field-label" for="resItems">Selected Dishes / Order Notes</label>
+                          <textarea id="resItems" class="field-textarea" rows="2" placeholder="Menu se + Add karein ya apna order likhein (e.g. 1x Maharaja Thali, 1x Biryani)">1x Maharaja Family Special Thali (₹360)</textarea>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="resOrderType">Delivery or Pickup</label>
+                          <select id="resOrderType" class="field-select">
+                            <option value="Home Delivery (Free within 3 km)">Home Delivery (${esc(area)})</option>
+                            <option value="Self Pickup (20 Min)">Self Pickup (20 Min)</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="resCustName">Your Name</label>
+                          <input id="resCustName" class="field-input" type="text" required placeholder="e.g. Amit Patel" />
+                        </div>
+                        <div class="field-group span-2">
+                          <label class="field-label" for="resAddress">Building / Flat / Landmark (${esc(area)})</label>
+                          <input id="resAddress" class="field-input" type="text" placeholder="e.g. B-402, Shanti Park, ${esc(area)}" />
+                        </div>
+                      </div>
+
+                      <div class="booking-form-grid" id="resTableFields" style="display:none;">
+                        <div class="field-group">
+                          <label class="field-label" for="tblGuestName">Booking Name</label>
+                          <input id="tblGuestName" class="field-input" type="text" placeholder="e.g. Desai Family" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="tblGuests">Number of Guests</label>
+                          <select id="tblGuests" class="field-select">
+                            <option value="2–4 Guests (Family Table)">2–4 Guests (Family Table)</option>
+                            <option value="5–8 Guests (Large Table)">5–8 Guests (Large Table)</option>
+                            <option value="15–40 Guests (Birthday / Party Zone)">15–40 Guests (Birthday / Party)</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="tblSlot">Time Slot</label>
+                          <select id="tblSlot" class="field-select">
+                            <option value="Tonight 8:00 PM">Tonight 8:00 PM</option>
+                            <option value="Tonight 9:15 PM">Tonight 9:15 PM</option>
+                            <option value="Tomorrow Lunch (1:30 PM)">Tomorrow Lunch (1:30 PM)</option>
+                            <option value="Weekend Dinner">Weekend Dinner</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="tblOccasion">Special Note</label>
+                          <input id="tblOccasion" class="field-input" type="text" placeholder="e.g. Anniversary / Veg-only table" />
+                        </div>
+                      </div>
+
+                      <div style="margin-top:16px;">
+                        <button type="submit" class="btn btn-secondary" style="width:100%;" id="resSubmitBtn">
+                          ${ICONS.wa} Send Order on WhatsApp
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `
+        };
+      }
+
+      function buildSalonTheme(ctx) {
+        const { name, area, phone, displayPhone } = ctx;
+        const quickWa = buildWaLink(phone, `Hello ${name}, mujhe ${area} studio par appointment slot book karna hai.`);
+
+        return {
+          title: `${name} | Hair, Skin & Grooming Atelier in ${area}`,
+          nav: [
+            { href: '#standards', label: 'Studio Standards' },
+            { href: '#services', label: 'Rate Card' },
+            { href: '#reviews', label: 'Client Love' },
+            { href: '#book', label: 'Book Slot' }
+          ],
+          navCta: 'Book Salon Slot',
+          stickyLabel: 'Book Slot on WhatsApp',
+          stickyHref: quickWa,
+          hours: `Tue–Sun · 10:00 AM – 9:30 PM (Monday Open on Request)`,
+          address: `Shop 11, Galleria Arcade, ${area}`,
+          html: `
+            <section class="hero-section">
+              <div class="container hero-split is-wide-visual">
+                <div>
+                  <div class="eyebrow">Unisex Hair &amp; Skin Atelier · ${esc(area)}</div>
+                  <h1 class="hero-title">
+                    <span class="hero-line">Relaxed ambience,</span>
+                    <span class="hero-line line-2">crafted precision.</span>
+                  </h1>
+                  <p class="hero-desc hero-sub">
+                    ${esc(name)} mein senior stylists, authentic salon-grade products, aur zero aggressive upselling. Pehle se WhatsApp par apna stylist aur slot reserve karein.
+                  </p>
+                  <div class="hero-action-row hero-ctas">
+                    <a href="#book" class="btn btn-primary">${ICONS.wa} Book Salon Slot on WhatsApp</a>
+                    <a href="#services" class="btn btn-outline">View Transparent Rate Card</a>
+                  </div>
+                  <div class="hero-proof-inline hero-sub">
+                    <div class="hero-proof-item"><strong>100%</strong> Fresh Sanitized Towels</div>
+                    <div class="hero-proof-item"><strong>Genuine</strong> Loreal &amp; Schwarzkopf</div>
+                    <div class="hero-proof-item"><strong>No Wait:</strong> Pre-Booked Chairs</div>
+                  </div>
+                </div>
+                <div class="hero-visual">
+                  ${photoFrame('ratio-3-4', `${name} — Styling Mirrors & Wash Lounge`, 'Recommended: 900 × 1200 px (3:4)', 'Weekend Slots', 'Pre-Booking Recommended')}
+                </div>
+              </div>
+            </section>
+
+            <section class="container reveal" id="standards" style="padding-bottom:24px;">
+              <div class="metrics-strip">
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="4.9" data-decimals="1" data-suffix=" ★">0</div>
+                  <div class="metric-label">Google Studio Rating</div>
+                  <div class="metric-sub">Consistent quality in ${esc(area)}</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="640" data-suffix="+">0+</div>
+                  <div class="metric-label">Regular Clients</div>
+                  <div class="metric-sub">Monthly repeat grooming</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="8" data-suffix="+">0+</div>
+                  <div class="metric-label">Senior Stylists &amp; Therapists</div>
+                  <div class="metric-sub">6+ years salon experience</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-num tabular" data-count="100" data-suffix="%">0%</div>
+                  <div class="metric-label">Single-Use Disposable Kits</div>
+                  <div class="metric-sub">Hygiene-first grooming</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="services">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Transparent Studio Menu</div>
+                  <h2>Services, Combos &amp; Starting Rates</h2>
+                  <p>All-inclusive rates — consultation ke baad final price pehle confirm kiya jata hai.</p>
+                </div>
+
+                <div class="rate-columns">
+                  <div class="rate-card reveal" data-stagger="0">
+                    <div class="rate-card-head">
+                      <h3 style="font-size:21px;">Haircut, Colour &amp; Spa</h3>
+                      <span style="font-size:12.5px;color:var(--text-muted);">Senior Stylists</span>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">Signature Haircut &amp; Wash</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Face-shape consultation + blow dry · 40 min</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹499</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="Signature Haircut & Wash (₹499)" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">Deep Nourish Hair Spa</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Steam therapy + scalp massage · 50 min</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹1,199</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="Deep Nourish Hair Spa (₹1,199)" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">Keratin / Botox Smoothing</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Formaldehyde-free frizz control · 120 min</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹3,999*</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="Keratin / Botox Smoothing" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rate-card reveal" data-stagger="120">
+                    <div class="rate-card-head">
+                      <h3 style="font-size:21px;">Skin, Facials &amp; Combos</h3>
+                      <span style="font-size:12.5px;color:var(--text-muted);">Private Rooms</span>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">D-Tan + Hydra Cleanup</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Gentle exfoliation &amp; hydration mask · 45 min</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹999</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="D-Tan + Hydra Cleanup (₹999)" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">O3+ Bridal / Glow Facial</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Sealed single-client kit · 75 min</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹2,199</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="O3+ Bridal / Glow Facial (₹2,199)" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                    <div class="rate-line">
+                      <div>
+                        <strong style="display:block;">Executive Grooming Combo</strong>
+                        <span style="font-size:13px;color:var(--text-muted);">Haircut + Beard Trim + D-Tan + Head Massage</span>
+                      </div>
+                      <div style="text-align:right;">
+                        <strong class="tabular" style="color:var(--accent);">₹1,299</strong>
+                        <div><button type="button" class="btn btn-outline btn-sm quick-select-btn" data-select-field="saService" data-select-val="Executive Grooming Combo (₹1,299)" style="margin-top:4px;">Select</button></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block section-tint" id="reviews">
+              <div class="container">
+                <div class="section-head reveal">
+                  <div class="eyebrow">Client Feedback</div>
+                  <h2>Regulars From Across ${esc(area)}</h2>
+                </div>
+                <div class="reviews-grid">
+                  <article class="review-card is-featured reveal" data-stagger="0">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Sabse acchi baat hai ${esc(name)} mein koi zabardasti mehenge packages push nahi karta. Jo hair type ko suit kare wahi suggest karte hain."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Riya &amp; Tanvi Kapoor</strong>
+                      <span>${esc(area)} · Verified Client</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="100">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "Sunday ko bhi WhatsApp pre-booking ki wajah se 0 wait time mila. Hygiene aur ambience 5-star hai."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Aditya Rao</strong>
+                      <span>Grooming Combo · ${esc(area)}</span>
+                    </div>
+                  </article>
+                  <article class="review-card reveal" data-stagger="200">
+                    <div>
+                      ${starsRow(5)}
+                      <p class="review-quote" style="margin-top:14px;">
+                        "O3+ facial kit meri aankhon ke saamne sealed packet khol kar use ki. Genuine products ki guarantee milti hai."
+                      </p>
+                    </div>
+                    <div class="review-meta">
+                      <strong>Nidhi Shah</strong>
+                      <span>Skin Care · ${esc(area)}</span>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </section>
+
+            <section class="section-block" id="book">
+              <div class="container">
+                <div class="booking-shell reveal">
+                  <div class="booking-info">
+                    <div>
+                      <div class="eyebrow" style="color:rgba(255,255,255,0.8);">Zero-Wait Chair Lock</div>
+                      <h2>Book Salon Slot on WhatsApp</h2>
+                      <p>Apni service aur preferred time choose karein — reception se turant confirmation milega.</p>
+                    </div>
+                    <div class="info-detail-list">
+                      <div class="info-detail-item">${ICONS.pin}<span>Galleria Arcade, ${esc(area)}</span></div>
+                      <div class="info-detail-item">${ICONS.clock}<span>10:00 AM – 9:30 PM</span></div>
+                      <div class="info-detail-item">${ICONS.phone}<span class="tabular">${esc(displayPhone)}</span></div>
+                    </div>
+                  </div>
+                  <div class="booking-form-wrap">
+                    <form class="wa-dynamic-form" data-form-type="salon">
+                      <div class="booking-form-grid">
+                        <div class="field-group">
+                          <label class="field-label" for="saGuest">Your Name</label>
+                          <input id="saGuest" class="field-input" type="text" required placeholder="e.g. Kritika Verma" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="saPhone">Mobile Number</label>
+                          <input id="saPhone" class="field-input" type="tel" required placeholder="10-digit number" />
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="saService">Service Selection</label>
+                          <select id="saService" class="field-select">
+                            <option value="Signature Haircut & Wash (₹499)">Signature Haircut &amp; Wash (₹499)</option>
+                            <option value="Deep Nourish Hair Spa (₹1,199)">Deep Nourish Hair Spa (₹1,199)</option>
+                            <option value="Keratin / Botox Smoothing">Keratin / Botox Smoothing</option>
+                            <option value="D-Tan + Hydra Cleanup (₹999)">D-Tan + Hydra Cleanup (₹999)</option>
+                            <option value="O3+ Bridal / Glow Facial (₹2,199)">O3+ Bridal / Glow Facial (₹2,199)</option>
+                            <option value="Executive Grooming Combo (₹1,299)">Executive Grooming Combo (₹1,299)</option>
+                          </select>
+                        </div>
+                        <div class="field-group">
+                          <label class="field-label" for="saSlot">Preferred Day &amp; Time</label>
+                          <select id="saSlot" class="field-select">
+                            <option value="Today Afternoon (12:00 PM – 4:00 PM)">Today Afternoon (12–4 PM)</option>
+                            <option value="Today Evening (5:00 PM – 8:30 PM)">Today Evening (5–8:30 PM)</option>
+                            <option value="This Weekend Morning">This Weekend Morning</option>
+                            <option value="This Weekend Evening">This Weekend Evening</option>
+                          </select>
+                        </div>
+                        <div class="field-group span-2">
+                          <button type="submit" class="btn btn-primary" style="width:100%;">
+                            ${ICONS.wa} Book Salon Slot on WhatsApp
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `
+        };
+      }
+
+      const BUILDERS = {
+        coaching: buildCoachingTheme,
+        clinic: buildClinicTheme,
+        realestate: buildRealEstateTheme,
+        restaurant: buildRestaurantTheme,
+        salon: buildSalonTheme
+      };
+
+      /* ----------------------------------------------------------------
+         60FPS CUBIC EASE-OUT NUMBER COUNTING & SCROLL REVEAL ENGINE
+         ---------------------------------------------------------------- */
+      let revealObserver = null;
+      let counterObserver = null;
+
+      function animateCounter(el) {
+        if (el.dataset.counted === '1') return;
+        el.dataset.counted = '1';
+
+        const target = parseFloat(el.dataset.count || '0');
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const formatVal = (val) => {
+          const fixed = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-IN');
+          return prefix + fixed + suffix;
+        };
+
+        if (reduceMotion) {
+          el.textContent = formatVal(target);
+          return;
+        }
+
+        const duration = 1200;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = formatVal(target * eased);
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = formatVal(target);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function setupObservers() {
+        if (revealObserver) revealObserver.disconnect();
+        if (counterObserver) counterObserver.disconnect();
+
+        const reveals = document.querySelectorAll('.reveal');
+        const counters = document.querySelectorAll('[data-count]');
+
+        if (!('IntersectionObserver' in window)) {
+          reveals.forEach((el) => el.classList.add('is-in'));
+          counters.forEach((el) => animateCounter(el));
+          return;
+        }
+
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const delay = parseInt(entry.target.dataset.stagger || '0', 10);
+              setTimeout(() => entry.target.classList.add('is-in'), delay);
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        reveals.forEach((el) => revealObserver.observe(el));
+
+        counterObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.25 });
+
+        counters.forEach((el) => counterObserver.observe(el));
+      }
+
+      /* ----------------------------------------------------------------
+         INTERACTIVE HANDLERS PER THEME
+         ---------------------------------------------------------------- */
+      function bindPageInteractions(ctx) {
+        // Quick-select buttons from service/batch cards -> scroll to form & set select
+        document.querySelectorAll('.quick-select-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.selectField;
+            const targetVal = btn.dataset.selectVal;
+            const selectEl = document.getElementById(targetId);
+            if (selectEl) selectEl.value = targetVal;
+            const bookSection = document.getElementById('book');
+            if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Selected: ' + targetVal);
+          });
+        });
+
+        // Clinic category tabs
+        document.querySelectorAll('[data-filter]').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('[data-filter]').forEach((p) => p.classList.remove('is-active'));
+            pill.classList.add('is-active');
+            const filter = pill.dataset.filter;
+            document.querySelectorAll('#clinicDirectory .directory-row').forEach((row) => {
+              row.style.display = (filter === 'all' || row.dataset.cat === filter) ? 'grid' : 'none';
+            });
+          });
+        });
+
+        // Restaurant menu category tabs
+        document.querySelectorAll('[data-menu-filter]').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            document.querySelectorAll('[data-menu-filter]').forEach((p) => p.classList.remove('is-active'));
+            pill.classList.add('is-active');
+            const filter = pill.dataset.menuFilter;
+            document.querySelectorAll('#restaurantMenuGrid .menu-row').forEach((row) => {
+              row.style.display = (filter === 'all' || row.dataset.menuCat === filter) ? 'flex' : 'none';
+            });
+          });
+        });
+
+        // Restaurant + Add dish button
+        document.querySelectorAll('.add-dish-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const dish = btn.dataset.dish;
+            const price = btn.dataset.price;
+            const box = document.getElementById('resItems');
+            const tabOrderBtn = document.getElementById('tabOrderBtn');
+            if (tabOrderBtn) tabOrderBtn.click();
+            if (box) {
+              const entry = `1x ${dish} (₹${price})`;
+              box.value = box.value.trim() ? box.value.trim() + ', ' + entry : entry;
+            }
+            showToast('Added: ' + dish);
+          });
+        });
+
+        // Restaurant Order vs Table Booking Tabs
+        const tabOrder = document.getElementById('tabOrderBtn');
+        const tabTable = document.getElementById('tabTableBtn');
+        const jumpTable = document.getElementById('jumpTableTabBtn');
+        const orderFields = document.getElementById('resOrderFields');
+        const tableFields = document.getElementById('resTableFields');
+        const modeInput = document.getElementById('resMode');
+        const resSubmitBtn = document.getElementById('resSubmitBtn');
+
+        function switchRestaurantTab(mode) {
+          if (!orderFields || !tableFields) return;
+          modeInput.value = mode;
+          const isOrder = mode === 'order';
+          orderFields.style.display = isOrder ? 'grid' : 'none';
+          tableFields.style.display = isOrder ? 'none' : 'grid';
+          tabOrder.classList.toggle('is-active', isOrder);
+          tabTable.classList.toggle('is-active', !isOrder);
+          document.getElementById('resCustName').required = isOrder;
+          document.getElementById('tblGuestName').required = !isOrder;
+          resSubmitBtn.innerHTML = ICONS.wa + (isOrder ? ' Send Order on WhatsApp' : ' Confirm Table Request on WhatsApp');
+        }
+
+        if (tabOrder && tabTable) {
+          tabOrder.addEventListener('click', () => switchRestaurantTab('order'));
+          tabTable.addEventListener('click', () => switchRestaurantTab('table'));
+        }
+        if (jumpTable) {
+          jumpTable.addEventListener('click', () => switchRestaurantTab('table'));
+        }
+
+        // Dynamic WhatsApp Form Submission across all 5 themes
+        document.querySelectorAll('.wa-dynamic-form').forEach((form) => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fType = form.dataset.formType;
+            let message = '';
+
+            if (fType === 'coaching') {
+              const sName = document.getElementById('coName').value.trim();
+              const sPhone = document.getElementById('coPhone').value.trim();
+              const batch = document.getElementById('coBatch').value;
+              const slot = document.getElementById('coSlot').value;
+              message = `Namaste ${ctx.name} (${ctx.area}),\nMujhe Free Demo Lecture book karna hai:\n• Student: ${sName}\n• Mobile: ${sPhone}\n• Batch: ${batch}\n• Timing: ${slot}`;
+            } else if (fType === 'clinic') {
+              const pName = document.getElementById('clPatient').value.trim();
+              const pPhone = document.getElementById('clPhone').value.trim();
+              const tr = document.getElementById('clTreatment').value;
+              const slot = document.getElementById('clSlot').value;
+              message = `Namaste ${ctx.name} (${ctx.area}),\nClinic Appointment Request:\n• Patient: ${pName}\n• Mobile: ${pPhone}\n• Concern: ${tr}\n• Preferred Slot: ${slot}`;
+            } else if (fType === 'realestate') {
+              const bName = document.getElementById('reBuyer').value.trim();
+              const bPhone = document.getElementById('rePhone').value.trim();
+              const cfg = document.getElementById('reConfig').value;
+              const bdg = document.getElementById('reBudget').value;
+              message = `Namaste ${ctx.name} (${ctx.area}),\nSite Visit Request:\n• Name: ${bName}\n• Mobile: ${bPhone}\n• Interest: ${cfg}\n• Budget & Day: ${bdg}`;
+            } else if (fType === 'restaurant') {
+              const mode = document.getElementById('resMode').value;
+              if (mode === 'order') {
+                const items = document.getElementById('resItems').value.trim();
+                const oType = document.getElementById('resOrderType').value;
+                const cName = document.getElementById('resCustName').value.trim();
+                const addr = document.getElementById('resAddress').value.trim();
+                message = `Namaste ${ctx.name} (${ctx.area}),\nNew Direct Order:\n• Name: ${cName}\n• Mode: ${oType}\n• Items: ${items}\n• Address: ${addr || ctx.area}`;
+              } else {
+                const gName = document.getElementById('tblGuestName').value.trim();
+                const guests = document.getElementById('tblGuests').value;
+                const slot = document.getElementById('tblSlot').value;
+                const occ = document.getElementById('tblOccasion').value.trim();
+                message = `Namaste ${ctx.name} (${ctx.area}),\nTable / Party Booking Request:\n• Name: ${gName}\n• Guests: ${guests}\n• Slot: ${slot}\n• Note: ${occ || 'Regular Family Table'}`;
+              }
+            } else if (fType === 'salon') {
+              const gName = document.getElementById('saGuest').value.trim();
+              const gPhone = document.getElementById('saPhone').value.trim();
+              const srv = document.getElementById('saService').value;
+              const slot = document.getElementById('saSlot').value;
+              message = `Hello ${ctx.name} (${ctx.area}),\nSalon Slot Booking:\n• Name: ${gName}\n• Mobile: ${gPhone}\n• Service: ${srv}\n• Preferred Time: ${slot}`;
+            }
+
+            window.open(buildWaLink(ctx.phone, message), '_blank', 'noopener');
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------
+         MAIN RENDER PIPELINE
+         ---------------------------------------------------------------- */
+      function updateFaviconAndThemeColor(type, name) {
+        const colors = THEME_COLORS[type] || THEME_COLORS.coaching;
+        const initial = esc(getInitials(name));
+        document.getElementById('metaThemeColor').setAttribute('content', colors.accent);
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${colors.accent}"/><rect x="10" y="52" width="44" height="4" rx="2" fill="${colors.secondary}"/><text x="50%" y="49%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="30" fill="#FAF9F6">${initial}</text></svg>`;
+        document.getElementById('dynamicFavicon').setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
+      }
+
+      function renderSite(rawParams) {
+        const type = VALID_TYPES.includes(rawParams.type) ? rawParams.type : 'coaching';
+        const fallbackPreset = PRESETS[type];
+        const name = (rawParams.name || '').trim() || fallbackPreset.name;
+        const area = (rawParams.area || '').trim() || fallbackPreset.area;
+        const phone = normalizePhone(rawParams.phone || fallbackPreset.phone);
+        const displayPhone = formatDisplayPhone(phone);
+
+        const ctx = { type, name, area, phone, displayPhone };
+
+        document.body.setAttribute('data-theme', type);
+        updateFaviconAndThemeColor(type, name);
+
+        const built = BUILDERS[type](ctx);
+        document.title = built.title;
+
+        document.getElementById('brandMark').textContent = getInitials(name);
+        document.getElementById('headerBrandName').textContent = name;
+        document.getElementById('headerBrandArea').textContent = area;
+
+        const navLinksEl = document.getElementById('navLinks');
+        navLinksEl.innerHTML = built.nav.map((item) => `<a href="${item.href}">${esc(item.label)}</a>`).join('');
+
+        document.getElementById('navCallBtn').setAttribute('href', 'tel:+' + phone);
+        document.getElementById('navPhoneLabel').textContent = displayPhone;
+        document.getElementById('navPrimaryCta').textContent = built.navCta;
+
+        document.getElementById('themeRoot').innerHTML = built.html;
+
+        document.getElementById('footerBusinessName').textContent = name;
+        document.getElementById('footerAddressLine').textContent = ' — ' + built.address;
+        document.getElementById('footerHoursLine').textContent = built.hours;
+        const footerPhone = document.getElementById('footerPhoneLink');
+        footerPhone.setAttribute('href', 'tel:+' + phone);
+        footerPhone.textContent = displayPhone;
+
+        document.getElementById('stickyCallBtn').setAttribute('href', 'tel:+' + phone);
+        const stickyWa = document.getElementById('stickyWaBtn');
+        stickyWa.setAttribute('href', built.stickyHref);
+        document.getElementById('stickyWaLabel').textContent = built.stickyLabel;
+
+        // Sync bare switcher tab active state
+        document.querySelectorAll('#demoThemeTabs .demo-tab').forEach((tab) => {
+          tab.classList.toggle('is-active', tab.dataset.switch === type);
+        });
+
+        setupObservers();
+        bindPageInteractions(ctx);
+      }
+
+      /* ----------------------------------------------------------------
+         URL PARAMS & ?admin=1 CLIENT DEMO LINK MAKER
+         ---------------------------------------------------------------- */
+      const urlParams = new URLSearchParams(window.location.search);
+      const isAdmin = urlParams.get('admin') === '1';
+      const hasClientOverrides = urlParams.has('name') || urlParams.has('type') || urlParams.has('phone') || urlParams.has('area');
+
+      const initialState = {
+        type: VALID_TYPES.includes((urlParams.get('type') || '').toLowerCase()) ? urlParams.get('type').toLowerCase() : 'coaching',
+        name: urlParams.get('name') || '',
+        phone: urlParams.get('phone') || '',
+        area: urlParams.get('area') || ''
+      };
+
+      const adminPanel = document.getElementById('adminPanel');
+      const bareDemoBar = document.getElementById('bareDemoBar');
+
+      if (isAdmin) {
+        adminPanel.classList.add('is-visible');
+      } else if (!hasClientOverrides) {
+        // Show clean multi-theme preview strip ONLY on bare root URL
+        bareDemoBar.classList.add('is-visible');
+      }
+
+      // Admin controls logic
+      const adminName = document.getElementById('adminName');
+      const adminType = document.getElementById('adminType');
+      const adminPhone = document.getElementById('adminPhone');
+      const adminArea = document.getElementById('adminArea');
+      const generatedUrlDisplay = document.getElementById('generatedUrlDisplay');
+      const copyDemoLinkBtn = document.getElementById('copyDemoLinkBtn');
+      const openClientPreviewBtn = document.getElementById('openClientPreviewBtn');
+      const sendPitchWaBtn = document.getElementById('sendPitchWaBtn');
+
+      function computeCleanClientUrl() {
+        const base = window.location.origin + window.location.pathname;
+        const p = new URLSearchParams();
+        const t = adminType.value || 'coaching';
+        const fallback = PRESETS[t];
+        const nm = adminName.value.trim() || fallback.name;
+        const ph = normalizePhone(adminPhone.value.trim() || fallback.phone);
+        const ar = adminArea.value.trim() || fallback.area;
+        p.set('name', nm);
+        p.set('type', t);
+        p.set('phone', ph);
+        p.set('area', ar);
+        return base + '?' + p.toString();
+      }
+
+      function syncFromAdminInputs() {
+        const state = {
+          name: adminName.value,
+          type: adminType.value,
+          phone: adminPhone.value,
+          area: adminArea.value
+        };
+        renderSite(state);
+
+        const cleanUrl = computeCleanClientUrl();
+        generatedUrlDisplay.textContent = cleanUrl;
+        openClientPreviewBtn.setAttribute('href', cleanUrl);
+
+        const clientDisplayName = adminName.value.trim() || PRESETS[adminType.value].name;
+        const clientWaPhone = normalizePhone(adminPhone.value.trim() || PRESETS[adminType.value].phone);
+        const pitchMsg = `Namaste ${clientDisplayName} team,\nMaine aapke business ke liye ek custom mobile-first website demo ready kiya hai (direct WhatsApp booking ke saath).\n\nYeh raha aapka live preview link:\n${cleanUrl}\n\nEk baar phone par open karke dekhein aur batayein kaisa laga — Tech Ishant`;
+        sendPitchWaBtn.setAttribute('href', buildWaLink(clientWaPhone, pitchMsg));
+      }
+
+      // Initialize Admin Input Values
+      const initPreset = PRESETS[initialState.type];
+      adminType.value = initialState.type;
+      adminName.value = initialState.name || initPreset.name;
+      adminPhone.value = initialState.phone || initPreset.phone;
+      adminArea.value = initialState.area || initPreset.area;
+
+      [adminName, adminPhone, adminArea].forEach((inp) => {
+        inp.addEventListener('input', syncFromAdminInputs);
+      });
+
+      adminType.addEventListener('change', () => {
+        syncFromAdminInputs();
+      });
+
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const p = PRESETS[chip.dataset.preset];
+          adminType.value = p.type;
+          adminName.value = p.name;
+          adminPhone.value = p.phone;
+          adminArea.value = p.area;
+          syncFromAdminInputs();
+          showToast('Loaded preset: ' + p.name);
+        });
+      });
+
+      copyDemoLinkBtn.addEventListener('click', () => {
+        const cleanUrl = computeCleanClientUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanUrl).then(() => {
+            showToast('Custom Demo Link Copied!');
+          }).catch(() => fallbackCopy(cleanUrl));
+        } else {
+          fallbackCopy(cleanUrl);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Custom Demo Link Copied!');
+        } catch (err) {
+          showToast('Please copy URL manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Bare Root Theme Switcher
+      document.querySelectorAll('#demoThemeTabs .demo-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const t = tab.dataset.switch;
+          renderSite({ type: t });
+        });
+      });
+
+      // Initial Render
+      if (isAdmin) {
+        syncFromAdminInputs();
+      } else {
+        renderSite(initialState);
+      }
+    })();
+  </script>
+</body>
+</html>
